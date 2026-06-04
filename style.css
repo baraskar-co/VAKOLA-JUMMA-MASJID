@@ -1,0 +1,259 @@
+/* --- Ultra-Premium Islamic Interface Style --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #030d08;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+/* Smartphone Display Frame */
+.app-container {
+    width: 100%;
+    max-width: 410px;
+    height: 88vh;
+    max-height: 820px;
+    background: linear-gradient(135deg, #022010 0%, #01140a 100%);
+    border-radius: 35px;
+    overflow: hidden;
+    position: relative;
+    border: 4px solid #1c2621;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.9), inset 0 0 20px rgba(180, 151, 90, 0.15);
+}
+
+.scrollable-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px 20px 90px 20px;
+}
+
+.scrollable-content::-webkit-scrollbar {
+    width: 0px;
+}
+
+/* Premium Gold-Embossed Header */
+.app-header {
+    text-align: center;
+    padding: 20px 10px;
+    background: rgba(2, 32, 16, 0.5);
+    border-radius: 20px;
+    border: 1px solid rgba(180, 151, 90, 0.2);
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.main-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 4px;
+    line-height: 1.1;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.sub-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: linear-gradient(to right, #b4975a, #f7df94);
+    color: #b4975a;
+    letter-spacing: 2px;
+    margin-top: 2px;
+}
+
+.location {
+    font-size: 0.72rem;
+    color: #caecce;
+    opacity: 0.75;
+    letter-spacing: 1px;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+/* Section Divider */
+.section-divider {
+    text-align: center;
+    margin: 15px 0 20px 0;
+}
+
+.section-divider span {
+    font-size: 0.75rem;
+    color: #f7df94;
+    font-weight: 600;
+    letter-spacing: 2px;
+    border-bottom: 1.5px solid #b4975a;
+    padding-bottom: 3px;
+}
+
+/* Premium Timing Cards */
+.timings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.time-card {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(145deg, rgba(3, 46, 23, 0.85) 0%, rgba(2, 30, 15, 0.9) 100%);
+    border: 1px solid rgba(180, 151, 90, 0.25);
+    border-radius: 16px;
+    padding: 15px 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.time-card:hover {
+    border-color: #f7df94;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(180, 151, 90, 0.15);
+}
+
+.card-details {
+    flex: 1;
+}
+
+.namaz-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+/* Ehmiyat / Fazilat Text Styling */
+.ehmiyat-text {
+    font-size: 0.75rem;
+    color: #a7f3d0;
+    opacity: 0.9;
+    margin: 4px 0 6px 0;
+    font-style: italic;
+    line-height: 1.3;
+}
+
+.timing-row {
+    font-size: 0.85rem;
+    color: #caecce;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.gold-text {
+    color: #f7df94;
+    font-weight: 700;
+    margin-left: 5px;
+    font-size: 0.9rem;
+    text-shadow: 0 0 10px rgba(247, 223, 148, 0.2);
+}
+
+/* Premium Bottom Navbar */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #011107;
+    border-top: 1.5px solid rgba(180, 151, 90, 0.4);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 999;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.6);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgba(202, 236, 206, 0.4);
+    font-size: 0.7rem;
+    gap: 4px;
+    cursor: pointer;
+    width: 22%;
+    height: 100%;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.nav-item i {
+    font-size: 1.2rem;
+}
+
+.nav-item:hover {
+    color: #b4975a;
+}
+
+.nav-item.active {
+    color: #f7df94;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(247, 223, 148, 0.3);
+}
+
+/* Admin Styling Elements */
+.admin-card-group {
+    background: rgba(1, 17, 7, 0.5);
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(180, 151, 90, 0.2);
+}
+
+.admin-label {
+    color: #b4975a;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #03170c;
+    border: 1px solid rgba(180, 151, 90, 0.3);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.form-input:focus {
+    border-color: #f7df94;
+    outline: none;
+    box-shadow: 0 0 8px rgba(247, 223, 148, 0.2);
+}
+
+.btn-save {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #b4975a 0%, #8c723c 100%);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #011107;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: 0.2s;
+}
+
+.btn-save:hover {
+    background: linear-gradient(135deg, #f7df94 0%, #b4975a 100%);
+    transform: translateY(-1px);
+}

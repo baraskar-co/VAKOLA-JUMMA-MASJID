@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vakola Jumma Masjid Master App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .app-section { display: none; }
+        .app-section.active-view { display: block; }
+        
+        .premium-notice-box {
+            background: linear-gradient(135deg, rgba(180, 151, 90, 0.15) 0%, rgba(1, 20, 10, 0.4) 100%);
+            border: 1px dashed #b4975a;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .time-row-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.82rem;
+            color: #caecce;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 6px;
+        }
+
+        .tasbeeh-display {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #f7df94;
+            text-shadow: 0 0 15px rgba(247, 223, 148, 0.4);
+            margin: 10px 0;
+        }
+        .tasbeeh-btn {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #032e17, #01140a);
+            border: 4px solid #b4975a;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 0 15px rgba(180,151,90,0.2);
+            transition: 0.1s;
+        }
+        .tasbeeh-btn:active {
+            transform: scale(0.95);
+            border-color: #f7df94;
+            box-shadow: 0 0 20px rgba(247,223,148,0.4);
+        }
+        .sub-tab-btn {
+            background: rgba(180, 151, 90, 0.1);
+            border: 1px solid rgba(180, 151, 90, 0.3);
+            color: #caecce;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .sub-tab-btn.active-sub {
+            background: #b4975a;
+            color: #011107;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ==================== 1. HOME SECTION ==================== -->
+        <div id="section-home" class="scrollable-content app-section active-view">
+            <header class="app-header">
+                <h1 class="main-title">VAKOLA</h1>
+                <h2 class="sub-title">JUMMA MASJID</h2>
+                <p class="location">Santacruz (East), Mumbai</p>
+            </header>
+
+            <div class="premium-notice-box">
+                <div style="color: #f7df94; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 5px; display: flex; align-items: center; gap: 6px;">
+                    <i class="fa-solid fa-bullhorn"></i> IMPORTANT NOTICE
+                </div>
+                <p id="view-notice" style="color: #ffffff; font-size: 0.78rem; line-height: 1.4;">
+                    Juma ki pehli Azaan 12:45 PM ko hogi. Tamam Hazrat se guzarish hai ki waqt par tashreef layein.
+                </p>
+            </div>
+
+            <div class="section-divider"><span>NAMAZ & AZAN TIMINGS</span></div>
+            <div class="timings-grid">
+                <div class="time-card"><div class="card-details"><div class="namaz-name">FAJR</div><div class="ehmiyat-text">Duniya aur uski saari cheezon se behtar namaz.</div><div class="time-row-container"><div>AZAN: <span class="gold-text" id="view-azan-fajr">4:30 AM</span></div><div>JAMAT: <span class="gold-text" id="view-jamat-fajr">5:00 AM</span></div></div></div></div>
+                <div class="time-card"><div class="card-details"><div class="namaz-name">ZOHR</div><div class="ehmiyat-text">Zawal ke baad rehmat ke darwaze khulte hain.</div><div class="time-row-container"><div>AZAN: <span class="gold-text" id="view-azan-zohr">12:45 PM</span></div><div>JAMAT: <span class="gold-text" id="view-jamat-zohr">1:15 PM</span></div></div></div></div>
+                <div class="time-card"><div class="card-details"><div class="namaz-name">ASR</div><div class="ehmiyat-text">Is namaz ki hifazat karne wala jahannam mein nahi jayega.</div><div class="time-row-container"><div>AZAN: <span class="gold-text" id="view-azan-asr">4:45 PM</span></div><div>JAMAT: <span class="gold-text" id="view-jamat-asr">5:15 PM</span></div></div></div></div>
+                <div class="time-card"><div class="card-details"><div class="namaz-name">MAGHRIB</div><div class="ehmiyat-text">Iftari aur duaaon ki qubooliyat ka khaas waqt.</div><div class="time-row-container"><div>AZAN: <span class="gold-text" id="view-azan-maghrib">7:12 PM</span></div><div>JAMAT: <span class="gold-text" id="view-jamat-maghrib">7:12 PM</span></div></div></div></div>
+                <div class="time-card"><div class="card-details"><div class="namaz-name">ISHA</div><div class="ehmiyat-text">Isha ba-jamat padhna aadhi raat ki ibadat jaisa hai.</div><div class="time-row-container"><div>AZAN: <span class="gold-text" id="view-azan-isha">8:15 PM</span></div><div>JAMAT: <span class="gold-text" id="view-jamat-isha">8:45 PM</span></div></div></div></div>
+            </div>
+        </div>
+
+        <!-- ==================== 2. CALENDAR SECTION ==================== -->
+        <div id="section-calendar" class="scrollable-content app-section">
+            <header class="app-header">
+                <h1 class="main-title">ISLAMIC</h1>
+                <h2 class="sub-title">CALENDAR</h2>
+                <p class="location">Vakola Jumma Masjid</p>
+            </header>
+            <div class="section-divider"><span>LIVE HIJRI DATE</span></div>
+            <div class="timings-grid">
+                <div class="time-card" style="border-left: 4px solid #b4975a;">
+                    <div class="card-details">
+                        <div class="namaz-name" style="color: #f7df94; font-size: 1.15rem;" id="view-hijri-date">17 Dhul-Hijjah 1447 AH</div>
+                        <div class="ehmiyat-text" id="view-gregorian-date">Gregorian Date</div>
+                    </div>
+                </div>
+                <div class="admin-card-group">
+                    <span class="admin-label"><i class="fa-solid fa-calendar-star"></i> UPCOMING ISLAMIC DAYS</span>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #fff; padding: 10px 0;"><span>1st Muharram (Islamic New Year)</span><span style="color: #f7df94; font-weight:700;" id="v-day1">July 17, 2026</span></div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #fff; padding: 10px 0; border-top: 1px solid rgba(180,151,90,0.15);"><span>Ashura (10th Muharram)</span><span style="color: #f7df94; font-weight:700;" id="v-day2">July 26, 2026</span></div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #fff; padding: 10px 0; border-top: 1px solid rgba(180,151,90,0.15);"><span>Eid Milad-un-Nabi (12 Rabi')</span><span style="color: #f7df94; font-weight:700;" id="v-day3">Sept 24, 2026</span></div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #fff; padding: 10px 0; border-top: 1px solid rgba(180,151,90,0.15);"><span>1st Ramzan (Fasting Starts)</span><span style="color: #a8ffb2; font-weight:700;" id="v-day4">Feb 18, 2027</span></div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #fff; padding: 10px 0; border-top: 1px solid rgba(180,151,90,0.15);"><span>Eid-ul-Fitr (1st Shawwal)</span><span style="color: #a8ffb2; font-weight:700;" id="v-day5">Mar 20, 2027</span></div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: #fff; padding: 10px 0; border-top: 1px solid rgba(180,151,90,0.15);"><span>Eid-ul-Adha (10 Dhul-Hijjah)</span><span style="color: #a8ffb2; font-weight:700;" id="v-day6">May 27, 2027</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 3. DEEN SECTION ==================== -->
+        <div id="section-deen" class="scrollable-content app-section">
+            <header class="app-header">
+                <h1 class="main-title">DEENIYAT</h1>
+                <h2 class="sub-title">ISLAMIC HUB</h2>
+                <p class="location">Vakola Jumma Masjid</p>
+            </header>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px; background: rgba(0,0,0,0.3); padding: 6px; border-radius: 25px;">
+                <button id="sub-btn-tasbeeh" class="sub-tab-btn active-sub" onclick="switchSubDeen('tasbeeh')">Tasbeeh</button>
+                <button id="sub-btn-maktab" class="sub-tab-btn" onclick="switchSubDeen('maktab')">Dua & Sunnat</button>
+                <button id="sub-btn-khutba" class="sub-tab-btn" onclick="switchSubDeen('khutba')">Juma Board</button>
+            </div>
+
+            <!-- TASBEEH -->
+            <div id="sub-sect-tasbeeh" style="text-align: center; padding: 10px 0;" class="sub-deen-view">
+                <div style="font-size: 0.8rem; color: #b4975a; letter-spacing: 1px;">DIGITAL COUNTER</div>
+                <div class="tasbeeh-display" id="t-count">0</div>
+                <div style="color: #caecce; font-size: 0.8rem; margin-bottom: 20px;">Target Loop: <span style="color:#fff; font-weight:700;">33</span></div>
+                <p style="margin-bottom:15px;"><button class="tasbeeh-btn" onclick="countTasbeeh()">TAP / ZIKR</button></p>
+                <button class="btn-save" style="padding: 8px 15px; width: auto; font-size: 0.75rem;" onclick="resetTasbeeh()">Reset Count</button>
+            </div>
+
+            <!-- AUTO MAKTAB -->
+            <div id="sub-sect-maktab" style="display:none;" class="sub-deen-view">
+                <div class="time-card" style="flex-direction: column; align-items: flex-start; gap: 5px; margin-bottom: 12px;">
+                    <span style="color: #f7df94; font-size: 0.8rem; font-weight: 700;"><i class="fa-solid fa-hand-holding-heart"></i> TODAY'S MASNOON DUA</span>
+                    <p style="font-size: 1.3rem; color: #fff; direction: rtl; width: 100%; font-family: serif; margin: 8px 0;" id="auto-dua-arabic">بِسْمِ اللَّهِ</p>
+                    <p style="font-size: 0.82rem; color: #caecce; font-style: italic;" id="auto-dua-translation">Loading daily dua...</p>
+                </div>
+                <div class="time-card" style="flex-direction: column; align-items: flex-start; gap: 5px;">
+                    <span style="color: #f7df94; font-size: 0.8rem; font-weight: 700;"><i class="fa-solid fa-star-and-crescent"></i> DAILY SUNNAT GUIDE</span>
+                    <p style="font-size: 0.85rem; color: #fff; line-height: 1.5;" id="auto-sunnat-text">Loading daily sunnat...</p>
+                </div>
+            </div>
+
+            <!-- JUMA BOARD -->
+            <div id="sub-sect-khutba" style="display:none;" class="sub-deen-view">
+                <div class="premium-notice-box" style="border-color: #a8ffb2;">
+                    <div style="color: #a8ffb2; font-weight: 700; font-size: 0.82rem; margin-bottom: 5px;"><i class="fa-solid fa-mosque"></i> NEXT JUMA KHUTBA TOPIC</div>
+                    <p id="view-juma-topic" style="color: #fff; font-size: 0.8rem; font-weight: 600; line-height: 1.4;">Bayan ka mauzu inshaAllah kal tak update kiya jayega.</p>
+                </div>
+                <div class="admin-card-group">
+                    <span class="admin-label"><i class="fa-solid fa-heart-sign"></i> MASJID TRANSPARENCY BOARD</span>
+                    <p id="view-fund-notice" style="color: #caecce; font-size: 0.78rem; line-height: 1.5;">Masjid ke aam tameerati kharjaat aur maintenance ka kaam jaari hai.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 4. ADMIN SECTION ==================== -->
+        <div id="section-admin" class="scrollable-content app-section">
+            <header class="app-header"><h1 class="main-title">ADMIN</h1><h2 class="sub-title">CONTROL PANEL</h2></header>
+            
+            <div class="section-divider"><span>SET LIVE HIJRI DATE</span></div>
+            <div class="admin-card-group">
+                <span class="admin-label">CURRENT HIJRI DATE STRING</span>
+                <input type="text" id="input-hijri-string" class="form-input" value="17 Dhul-Hijjah 1447 AH">
+                <p style="font-size:0.7rem; color:#caecce; font-style:italic;">Yahan se set karein. Yeh raat 12 baje automatic +1 din badh jayega.</p>
+            </div>
+
+            <div class="section-divider"><span>UPDATE UPCOMING FESTIVALS</span></div>
+            <div class="admin-card-group">
+                <span class="admin-label">1st Muharram</span><input type="text" id="in-day1" class="form-input" value="July 17, 2026">
+                <span class="admin-label">Ashura</span><input type="text" id="in-day2" class="form-input" value="July 26, 2026">
+                <span class="admin-label">Eid Milad-un-Nabi</span><input type="text" id="in-day3" class="form-input" value="Sept 24, 2026">
+                <span class="admin-label">1st Ramzan</span><input type="text" id="in-day4" class="form-input" value="Feb 18, 2027">
+                <span class="admin-label">Eid-ul-Fitr</span><input type="text" id="in-day5" class="form-input" value="Mar 20, 2027">
+                <span class="admin-label">Eid-ul-Adha</span><input type="text" id="in-day6" class="form-input" value="May 27, 2027">
+            </div>
+
+            <div class="section-divider"><span>UPDATE NOTICE & JUMA TOPICS</span></div>
+            <div class="admin-card-group">
+                <span class="admin-label">APP NOTICE TEXT</span>
+                <textarea id="input-notice" class="form-input" style="height: 40px; text-align:left;"></textarea>
+                <span class="admin-label">JUMA KHUTBA TOPIC</span>
+                <input type="text" id="input-juma" class="form-input">
+                <span class="admin-label">TRANSPARENCY / FUND NOTICE</span>
+                <textarea id="input-fund" class="form-input" style="height: 40px; text-align:left;"></textarea>
+            </div>
+
+            <div class="section-divider"><span>UPDATE TIMINGS</span></div>
+            <div class="admin-card-group">
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;"><span class="admin-label" style="width:60px;">FAJR:</span><input type="text" id="azan-fajr" class="form-input" style="margin:0;"><input type="text" id="jamat-fajr" class="form-input" style="margin:0;"></div>
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;"><span class="admin-label" style="width:60px;">ZOHR:</span><input type="text" id="azan-zohr" class="form-input" style="margin:0;"><input type="text" id="jamat-zohr" class="form-input" style="margin:0;"></div>
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;"><span class="admin-label" style="width:60px;">ASR:</span><input type="text" id="azan-asr" class="form-input" style="margin:0;"><input type="text" id="jamat-asr" class="form-input" style="margin:0;"></div>
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;"><span class="admin-label" style="width:60px;">MAGHRIB:</span><input type="text" id="azan-maghrib" class="form-input" style="margin:0;"><input type="text" id="jamat-maghrib" class="form-input" style="margin:0;"></div>
+                <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 12px;"><span class="admin-label" style="width:60px;">ISHA:</span><input type="text" id="azan-isha" class="form-input" style="margin:0;"><input type="text" id="jamat-isha" class="form-input" style="margin:0;"></div>
+                <button class="btn-save" onclick="saveData()">SAVE SYSTEM CHANGES</button>
+            </div>
+        </div>
+
+        <!-- MAIN APP NAVIGATION -->
+        <nav class="bottom-nav">
+            <div id="btn-home" class="nav-item active" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
+            <div id="btn-calendar" class="nav-item" onclick="switchTab('calendar')"><i class="fa-solid fa-calendar-days"></i><span>Calendar</span></div>
+            <div id="btn-deen" class="nav-item" onclick="switchTab('deen')"><i class="fa-solid fa-star-and-crescent"></i><span>Deen</span></div>
+            <div id="btn-admin" class="nav-item" onclick="switchTab('admin')"><i class="fa-solid fa-gear"></i><span>Admin</span></div>
+        </nav>
+    </div>
+
+    <script>
+        let currentCount = 0;
+
+        const dailyDuas = [
+            { arabic: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ", trans: "Khana khane se pehle ki dua: Allah ke naam ke sath aur Allah ki barkat par." },
+            { arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ", trans: "Khana khane ke baad ki dua: Tamaam taareefein Allah ke liye hain jisne hamein khilaya, pilaya aur Musalman banaya." },
+            { arabic: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", trans: "Sone se pehle ki dua: Aye Allah, main Tere hi naam par marta (sota) hoon aur jeeta (uthta) hoon." },
+            { arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُORُ", trans: "Subah uthne ke baad ki dua: Tamaam taareefein us Allah ke liye hain jisne hamein marne ke baad zinda kiya, aur usi ki taraf lautna hai." },
+            { arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", trans: "Masjid se nikalne ki dua: Aye Allah, main Tujhse Tere fazl ka sawaal karta hoon." },
+            { arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", trans: "Masjid mein dakhil hone ki dua: Aye Allah, mere liye Apni rehmat ke darwaze khool de." }
+        ];
+
+        const dailySunnats = [
+            "Paani hamesha baithkar, seedhe haath se aur 3 saans mein peena chahiye. Peene se pehle Bismillah padhein.",
+            "Ghar mein dakhil hote waqt pehle seedha paanv (right foot) andar rakhein aur ghar waalon ko Salaam karein.",
+            "Sone se pehle apne bistar ko 3 baar jhaad (clean) lena Sunnat hai.",
+            "Koshish karein ki har waqt ba-wazu rahein. Ba-wazu rehne se rizq mein barkat hoti hai.",
+            "Kisi bhi musalman bhai se muskurakar (smile) milna bhi ek Sunnat hai aur iska sawab Sadqa jitna hai.",
+            "Khaana hamesha apne samne se aur seedhe haath se khaayein."
+        ];
+
+        function loadAutomaticDeeniyat() {
+            const dayNum = new Date().getDate();
+            document.getElementById('auto-dua-arabic').innerText = dailyDuas[dayNum % dailyDuas.length].arabic;
+            document.getElementById('auto-dua-translation').innerText = dailyDuas[dayNum % dailyDuas.length].trans;
+            document.getElementById('auto-sunnat-text').innerText = dailySunnats[dayNum % dailySunnats.length];
+        }
+
+        // MIDNIGHT HIJRI DATE AUTO-TRACKER
+        function processLiveHijriShift(storedData) {
+            let baseHijri = storedData ? storedData.hijriString : "17 Dhul-Hijjah 1447 AH";
+            let lastSavedDateStr = storedData ? storedData.lastSavedDate : new Date().toDateString();
+            
+            let todayStr = new Date().toDateString();
+            
+            if (lastSavedDateStr !== todayStr) {
+                let diffTime = Math.abs(new Date(todayStr) - new Date(lastSavedDateStr));
+                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if(diffDays > 0) {
+                    let match = baseHijri.match(/^(\d+)(.*)$/);
+                    if (match) {
+                        let currentDayNumber = parseInt(match[1]);
+                        let restOfStr = match[2];
+                        let newDayNumber = currentDayNumber + diffDays;
+                        
+                        // Simple Reset if month boundary ends (Dhul-Hijjah has 29/30 days max)
+                        if(newDayNumber > 30 && baseHijri.includes("Dhul-Hijjah")) {
+                            newDayNumber = 1;
+                            restOfStr = " Muharram 1448 AH"; // Auto shifts year/month if forgotten
+                        }
+                        
+                        baseHijri = newDayNumber + restOfStr;
+                        
+                        if(storedData) {
+                            storedData.hijriString = baseHijri;
+                            storedData.lastSavedDate = todayStr;
+                            localStorage.setItem('masjidMasterV6', JSON.stringify(storedData));
+                        }
+                    }
+                }
+            }
+            return baseHijri;
+        }
+
+        function switchTab(tabName) {
+            if (tabName === 'admin') {
+                const password = prompt("Enter Admin Password:");
+                if (password !== 'vakola786') { alert("Wrong Password!"); return; }
+            }
+            document.querySelectorAll('.app-section').forEach(sec => sec.classList.remove('active-view'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById('section-' + tabName).classList.add('active-view');
+            document.getElementById('btn-' + tabName).classList.add('active');
+        }
+
+        function switchSubDeen(subName) {
+            document.querySelectorAll('.sub-deen-view').forEach(v => v.style.display = 'none');
+            document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active-sub'));
+            document.getElementById('sub-sect-' + subName).style.display = 'block';
+            document.getElementById('sub-btn-' + subName).classList.add('active-sub');
+        }
+
+        function countTasbeeh() { currentCount++; if(currentCount > 33) { currentCount = 1; } document.getElementById('t-count').innerText = currentCount; }
+        function resetTasbeeh() { currentCount = 0; document.getElementById('t-count').innerText = currentCount; }
+
+        window.onload = function() {
+            loadAutomaticDeeniyat();
+            
+            let gOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('view-gregorian-date').innerText = new Date().toLocaleDateString('en-US', gOptions);
+
+            let current = JSON.parse(localStorage.getItem('masjidMasterV6'));
+            
+            // Trigger Automatic Midnight Calculation Shift
+            let calculatedHijri = processLiveHijriShift(current);
+            document.getElementById('view-hijri-date').innerText = calculatedHijri;
+            document.getElementById('input-hijri-string').value = calculatedHijri;
+
+            if(current) {
+                if(current.notice) document.getElementById('view-notice').innerText = current.notice;
+                if(current.juma) document.getElementById('view-juma-topic').innerText = current.juma;
+                if(current.fund) document.getElementById('view-fund-notice').innerText = current.fund;
+                
+                if(current.d1) document.getElementById('v-day1').innerText = current.d1;
+                if(current.d2) document.getElementById('v-day2').innerText = current.d2;
+                if(current.d3) document.getElementById('v-day3').innerText = current.d3;
+                if(current.d4) document.getElementById('v-day4').innerText = current.d4;
+                if(current.d5) document.getElementById('v-day5').innerText = current.d5;
+                if(current.d6) document.getElementById('v-day6').innerText = current.d6;
+
+                document.getElementById('input-notice').value = current.notice || "";
+                document.getElementById('input-juma').value = current.juma || "";
+                document.getElementById('input-fund').value = current.fund || "";
+                
+                document.getElementById('in-day1').value = current.d1 || "July 17, 2026";
+                document.getElementById('in-day2').value = current.d2 || "July 26, 2026";
+                document.getElementById('in-day3').value = current.d3 || "Sept 24, 2026";
+                document.getElementById('in-day4').value = current.d4 || "Feb 18, 2027";
+                document.getElementById('in-day5').value = current.d5 || "Mar 20, 2027";
+                document.getElementById('in-day6').value = current.d6 || "May 27, 2027";
+
+                document.getElementById('view-azan-fajr').innerText = current.azanFajr || "4:30 AM";
+                document.getElementById('view-jamat-fajr').innerText = current.jamatFajr || "5:00 AM";
+                document.getElementById('view-azan-zohr').innerText = current.azanZohr || "12:45 PM";
+                document.getElementById('view-jamat-zohr').innerText = current.jamatZohr || "1:15 PM";
+                document.getElementById('view-azan-asr').innerText = current.azanAsr || "4:45 PM";
+                document.getElementById('view-jamat-asr').innerText = current.jamatAsr || "5:15 PM";
+                document.getElementById('view-azan-maghrib').innerText = current.azanMaghrib || "7:12 PM";
+                document.getElementById('view-jamat-maghrib').innerText = current.jamatMaghrib || "7:12 PM";
+                document.getElementById('view-azan-isha').innerText = current.azanIsha || "8:15 PM";
+                document.getElementById('view-jamat-isha').innerText = current.jamatIsha || "8:45 PM";
+
+                document.getElementById('azan-fajr').value = current.azanFajr || ""; document.getElementById('jamat-fajr').value = current.jamatFajr || "";
+                document.getElementById('azan-zohr').value = current.azanZohr || ""; document.getElementById('jamat-zohr').value = current.jamatZohr || "";
+                document.getElementById('azan-asr').value = current.azanAsr || ""; document.getElementById('jamat-asr').value = current.jamatAsr || "";
+                document.getElementById('azan-maghrib').value = current.azanMaghrib || ""; document.getElementById('jamat-maghrib').value = current.jamatMaghrib || "";
+                document.getElementById('azan-isha').value = current.azanIsha || ""; document.getElementById('jamat-isha').value = current.jamatIsha || "";
+            }
+        }
+
+        function saveData() {
+            const data = {
+                hijriString: document.getElementById('input-hijri-string').value || "17 Dhul-Hijjah 1447 AH",
+                lastSavedDate: new Date().toDateString(), // Logs midnight check point
+                notice: document.getElementById('input-notice').value || "Juma ki pehli Azaan 12:45 PM ko hogi.",
+                juma: document.getElementById('input-juma').value || "Bayan ka mauzu jald hi update hoga.",
+                fund: document.getElementById('input-fund').value || "Masjid maintenance is active.",
+                d1: document.getElementById('in-day1').value,
+                d2: document.getElementById('in-day2').value,
+                d3: document.getElementById('in-day3').value,
+                d4: document.getElementById('in-day4').value,
+                d5: document.getElementById('in-day5').value,
+                d6: document.getElementById('in-day6').value,
+                azanFajr: document.getElementById('azan-fajr').value || "4:30 AM", jamatFajr: document.getElementById('jamat-fajr').value || "5:00 AM",
+                azanZohr: document.getElementById('azan-zohr').value || "12:45 PM", jamatZohr: document.getElementById('jamat-zohr').value || "1:15 PM",
+                azanAsr: document.getElementById('azan-asr').value || "4:45 PM", jamatAsr: document.getElementById('jamat-asr').value || "5:15 PM",
+                azanMaghrib: document.getElementById('azan-maghrib').value || "7:12 PM", jamatMaghrib: document.getElementById('jamat-maghrib').value || "7:12 PM",
+                azanIsha: document.getElementById('azan-isha').value || "8:15 PM", jamatIsha: document.getElementById('jamat-isha').value || "8:45 PM"
+            };
+            
+            localStorage.setItem('masjidMasterV6', JSON.stringify(data));
+            
+            document.getElementById('view-hijri-date').innerText = data.hijriString;
+            document.getElementById('view-notice').innerText = data.notice;
+            document.getElementById('view-juma-topic').innerText = data.juma;
+            document.getElementById('view-fund-notice').innerText = data.fund;
+            
+            document.getElementById('v-day1').innerText = data.d1;
+            document.getElementById('v-day2').innerText = data.d2;
+            document.getElementById('v-day3').innerText = data.d3;
+            document.getElementById('v-day4').innerText = data.d4;
+            document.getElementById('v-day5').innerText = data.d5;
+            document.getElementById('v-day6').innerText = data.d6;
+            
+            document.getElementById('view-azan-fajr').innerText = data.azanFajr; document.getElementById('view-jamat-fajr').innerText = data.jamatFajr;
+            document.getElementById('view-azan-zohr').innerText = data.azanZohr; document.getElementById('view-jamat-zohr').innerText = data.jamatZohr;
+            document.getElementById('view-azan-asr').innerText = data.azanAsr; document.getElementById('view-jamat-asr').innerText = data.jamatAsr;
+            document.getElementById('view-azan-maghrib').innerText = data.azanMaghrib; document.getElementById('view-jamat-maghrib').innerText = data.jamatMaghrib;
+            document.getElementById('view-azan-isha').innerText = data.azanIsha; document.getElementById('view-jamat-isha').innerText = data.jamatIsha;
+
+            alert("System Updates Saved! Automatic Midnight Sync Activated.");
+            switchTab('home');
+        }
+    </script>
+</body>
+</html>
